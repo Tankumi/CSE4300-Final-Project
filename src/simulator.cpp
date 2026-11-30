@@ -32,16 +32,12 @@ int Simulator::tick(){
         }
     }
     else if (running_ == nullptr){
-        if(running_ == nullptr){
-            Process* next = sched_.pickNext(ready_);
+        Process* next = sched_.pickNext(ready_);
             if(next != nullptr){
                 running_ = next;
                 running_->setState(State::Running);
                 ready_.erase(std::remove(ready_.begin(), ready_.end(), next), ready_.end());
             }
-
-            
-        }
     }
     if(running_ != nullptr){
         if(running_->getStart() == -1){
