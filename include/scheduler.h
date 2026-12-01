@@ -21,16 +21,19 @@ public:
 };
 
 class FIFO : public Scheduler {
+public:  
     virtual Process* pickNext(const vector<Process*>& ready) override;
     const char* name() const override {return "First In First Out";}
 };
 
 class SJF : public Scheduler {
+public:
     virtual Process* pickNext(const vector<Process*>& ready) override;
     const char* name() const override {return "Shortest Job First";}
 };
 
 class SRTCF : public Scheduler {
+public:
     virtual Process* pickNext(const vector<Process*>& ready) override;
     const char* name() const override {return "Shortest Remaining Time to Completion First";}
     bool shouldPreempt(Process* running, Process* candidate) const override {
@@ -47,9 +50,10 @@ public:
     
 private:
     int quantum_;
-};
+
 
 class PriorityScheduler : public Scheduler {
+public:
     virtual Process* pickNext(const vector<Process*>& ready) override;
     const char* name() const override {return "Priority Scheduler";}
 };

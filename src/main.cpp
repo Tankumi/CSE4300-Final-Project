@@ -37,7 +37,15 @@ static void runAndReport(const vector<Process>& workload, Scheduler& sched){
 }
 
 int main(){
-    // pid, arrival, burst, priority (higher number = higher priority)
+    // Workload: each Process(pid, arrival, burst, priority) is one simulated process.
+    //   pid      - process ID, used to label it in the timeline and stats table
+    //   arrival  - tick at which the process enters the ready queue
+    //   burst    - total CPU ticks it needs to finish (its workload);
+    //              remaining time starts at this value and drops by 1 each tick it runs
+    //   priority - only used by PriorityScheduler; higher number = higher priority
+    //              (optional, defaults to 0)
+    // Every scheduler below runs its own copy of this same workload,
+    // so the results can be compared directly.
     vector<Process> processes = {
         Process(1, 0, 5, 1),
         Process(2, 0, 4, 3),
