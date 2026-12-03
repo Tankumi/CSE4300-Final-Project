@@ -45,7 +45,7 @@ export default function Results({ results }) {
 
   return (
     <div className="sim-results">
-      <h3 role="status">Simulation results</h3>
+      <h2 role="status">Simulation results</h2>
       <div className="sim-scroll">
         <table className="sim-table">
           <caption>Lower is better. The best averages are green.</caption>
@@ -72,7 +72,7 @@ export default function Results({ results }) {
       </div>
       {rows.map((row) => (
         <section key={row.name}>
-          <h4>{row.name}</h4>
+          <h3>{row.name}</h3>
           <ResultTimeline timeline={row.timeline} />
           <details>
             <summary>Process details</summary>

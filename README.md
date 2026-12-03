@@ -1,9 +1,9 @@
 # CSE4300 Final Project: Scheduler Lab
 
-Scheduler Lab helps you learn how a computer decides which process gets the CPU next. The page has two parts:
+Scheduler Lab helps you learn how a computer decides which process gets the CPU next. The site has two pages:
 
-- **Puzzles:** Schedule tasks by hand in eight levels.
-- **Custom simulations:** Enter your own processes and compare five schedulers. The simulations run in C++.
+- **Puzzles** (`/#puzzles`): Schedule tasks by hand in eight levels.
+- **Simulator** (`/#simulator`): Enter your own processes and compare five schedulers. The simulations run in C++.
 
 ## Run it
 
@@ -65,6 +65,7 @@ Time is measured in ticks. For each average below, lower is better:
 | Location | Contents |
 |---|---|
 | `src/`, `include/` | C++ simulator and schedulers |
+| `frontend/main.jsx`, `frontend/Header.jsx` | Page switching and navigation |
 | `frontend/App.jsx` | Puzzle screen |
 | `frontend/scheduler.js`, `frontend/workload.js` | Puzzle rules and levels |
 | `frontend/Simulator.jsx`, `frontend/Results.jsx` | Custom simulation form and results |
