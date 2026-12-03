@@ -1,25 +1,71 @@
-# CSE4300-Final-Project
+# CSE4300 Final Project: Scheduler Lab
 
-## Scheduler Lab
+Scheduler Lab helps you learn how a computer decides which process gets the CPU next. The page has two parts:
 
-Scheduler Lab is a React app built with Vite. Use Node.js 20.19+ in the 20.x series, or Node.js 22.12 or newer.
+- **Puzzles:** Schedule tasks by hand in eight levels.
+- **Custom simulations:** Enter your own processes and compare five schedulers. The simulations run in C++.
+
+## Run it
+
+You need a C++17 compiler (`g++`) and Node.js (20.19+ in the 20.x series, or 22.12+).
+
+Run these commands from the project folder on macOS or Linux:
 
 ```sh
+g++ -std=c++17 -Wall -Iinclude src/*.cpp -o sim
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. Use `npm run build` to generate a production build in `dist/`, or `npm run preview` to serve that build locally.
+Then open the address Vite prints. Run the `g++` command again whenever you change the C++ code.
 
-Scheduler Lab has eight replayable puzzles. Review the workload and its goal, open the **Approach guide** for help, then choose any scheduling approach. Fill the CPU timeline one move at a time by clicking or dragging a ready task. A move that breaks the chosen rule counts as a mistake and leaves the clock where it is. **Show hint** reveals the next move. When the CPU has no ready tasks, use **Wait until tick …** to record an idle interval. Changing approaches starts the timeline over.
+Custom simulations only work while `npm run dev` is running. They do not work with `npm run build` or `npm run preview`.
 
-- **FIFO** runs the earliest arriving ready task to completion.
-- **SJCF** runs the ready task with the shortest burst to completion.
-- **SRTCF** runs the ready task with the least time remaining until an arrival or completion. At equal remaining times the current task keeps the CPU.
-- **Round Robin** runs the front of the queue for up to one time slice. Arrivals during or at the end of that slice join before the unfinished task goes to the back.
+To run the C++ demo without the website, use `./sim`.
 
-Break other ties by arrival time, then task letter. After each attempt, the game compares all four approaches on the same workload and ranks them using that puzzle’s goal. A perfect solve uses a best-fit approach with zero mistakes and zero hints. The browser saves completed levels and perfect solves.
+## Puzzles
 
-Times are measured in ticks. Turnaround is completion minus arrival, wait is turnaround minus CPU burst, and response is first start minus arrival. An interruption counts when the CPU switches away from an unfinished task.
+1. Read the goal and choose a scheduler.
+2. Click a ready task or drag it onto the timeline.
+3. Finish the timeline to see how the schedulers compare.
 
-`src/App.jsx` contains the React game UI, `src/scheduler.js` implements the rules and scoring, and `src/workload.js` defines the levels.
+A perfect solve uses a scheduler that best fits the goal, with no mistakes or hints. Your progress is saved in the browser.
+
+The puzzles use the first four schedulers below. Their rules are written in JavaScript, separately from the C++ simulator.
+
+## Schedulers
+
+| Scheduler | What runs next | Can interrupt a running process? |
+|---|---|---|
+| FIFO | The process that arrived first | No |
+| SJF (called SJCF in the puzzles) | The process with the shortest total CPU time | No |
+| SRTCF | The process with the least time left | Yes |
+| Round Robin | The next process in line, for up to one time slice | Yes |
+| Priority (custom simulations only) | The process with the highest priority number | No |
+
+## Custom simulations
+
+Enter 1 to 20 processes, using whole numbers:
+
+| Input | Meaning | Allowed values |
+|---|---|---|
+| Arrival | When the process arrives | 0 to 1000 |
+| Burst | How much CPU time it needs | 1 to 100 |
+| Priority | Higher numbers run first | 0 to 100 |
+| Round Robin time slice | The longest turn a process gets | 1 to 100 |
+
+Time is measured in ticks. For each average below, lower is better:
+
+- **Turnaround:** finish time minus arrival time
+- **Response:** first start time minus arrival time
+- **Wait:** turnaround minus burst
+
+## Project files
+
+| Location | Contents |
+|---|---|
+| `src/`, `include/` | C++ simulator and schedulers |
+| `frontend/App.jsx` | Puzzle screen |
+| `frontend/scheduler.js`, `frontend/workload.js` | Puzzle rules and levels |
+| `frontend/Simulator.jsx`, `frontend/Results.jsx` | Custom simulation form and results |
+| `vite.config.js` | Connects the website to the C++ simulator through `/api/simulate` |
