@@ -67,8 +67,8 @@ export default function Simulator() {
   }
 
   return (
-    <section className="shell simulator" aria-labelledby="simulator-heading">
-      <h2 id="simulator-heading">Build your own simulation</h2>
+    <main className="shell simulator" aria-labelledby="simulator-heading">
+      <h1 id="simulator-heading">Build your own simulation</h1>
       <p className="sim-intro">
         Enter up to {maxProcesses} processes and compare five schedulers. A higher priority number runs first.
       </p>
@@ -140,6 +140,6 @@ export default function Simulator() {
       </form>
       {error && <p className="feedback wrong" role="alert">{error}</p>}
       {results && <Results results={results} />}
-    </section>
+    </main>
   );
 }

@@ -357,42 +357,35 @@ export default function App() {
   const nextIndex = index + 1 < levels.length ? index + 1 : nextUnsolved;
 
   return (
-    <>
-      <header className="site-header">
-        <div className="shell header-content">
-          <div className="brand">Scheduler Lab</div>
-          <span>{Object.keys(progress).length} / {levels.length} solved</span>
-        </div>
-      </header>
-      <main className="shell layout">
-        <nav className="level-menu" aria-label="Puzzle levels">
-          <h2>Puzzles</h2>
-          <ol>
-            {levels.map((item, position) => (
-              <li key={item.id}>
-                <button
-                  type="button"
-                  aria-current={index === position ? "step" : undefined}
-                  aria-label={`Puzzle ${item.id}, ${item.title}${progress[item.id] === "clean" ? ", perfect solve" : progress[item.id] ? ", solved" : ""}`}
-                  title={item.title}
-                  onClick={() => selectLevel(position)}
-                >
-                  <span>{String(item.id).padStart(2, "0")}</span>
-                  {progress[item.id] && <span className="solved" aria-hidden="true">✓</span>}
-                </button>
-              </li>
-            ))}
-          </ol>
-        </nav>
-        <div className="puzzle-area" ref={heading} tabIndex={-1} aria-label={`Puzzle ${level.id}, ${level.title}`}>
-          <LevelPuzzle
-            key={level.id}
-            level={level}
-            onSolve={saveSolve}
-            onNext={nextIndex >= 0 ? () => selectLevel(nextIndex) : undefined}
-          />
-        </div>
-      </main>
-    </>
+    <main className="shell layout">
+      <nav className="level-menu" aria-label="Puzzle levels">
+        <h2>Puzzles</h2>
+        <ol>
+          {levels.map((item, position) => (
+            <li key={item.id}>
+              <button
+                type="button"
+                aria-current={index === position ? "step" : undefined}
+                aria-label={`Puzzle ${item.id}, ${item.title}${progress[item.id] === "clean" ? ", perfect solve" : progress[item.id] ? ", solved" : ""}`}
+                title={item.title}
+                onClick={() => selectLevel(position)}
+              >
+                <span>{String(item.id).padStart(2, "0")}</span>
+                {progress[item.id] && <span className="solved" aria-hidden="true">✓</span>}
+              </button>
+            </li>
+          ))}
+        </ol>
+        <span className="solved-count">{Object.keys(progress).length} / {levels.length} solved</span>
+      </nav>
+      <div className="puzzle-area" ref={heading} tabIndex={-1} aria-label={`Puzzle ${level.id}, ${level.title}`}>
+        <LevelPuzzle
+          key={level.id}
+          level={level}
+          onSolve={saveSolve}
+          onNext={nextIndex >= 0 ? () => selectLevel(nextIndex) : undefined}
+        />
+      </div>
+    </main>
   );
 }
