@@ -50,7 +50,7 @@ public:
     
 private:
     int quantum_;
-
+};
 
 class PriorityScheduler : public Scheduler {
 public:
