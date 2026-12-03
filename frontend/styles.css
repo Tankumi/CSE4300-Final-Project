@@ -234,3 +234,27 @@ h2 { font-size: 1rem; }
   .task-columns, .task { padding-inline: .25rem; gap: .25rem; }
   .task-name { gap: .33rem; }
 }
+
+.simulator { padding-block: 1.5rem 4rem; border-top: 2px solid var(--ink); }
+.simulator > h2 { font: 700 1.75rem Georgia, serif; }
+.sim-intro { margin: .4rem 0 1rem; color: var(--muted); line-height: 1.4; }
+.simulator fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.simulator input { width: 100%; max-width: 6rem; min-width: 0; padding: .35rem .45rem; border: 1px solid var(--ink); background: transparent; color: inherit; font: .875rem var(--mono); }
+.sim-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+.sim-table caption { margin-bottom: .4rem; text-align: left; color: var(--muted); }
+.sim-table th, .sim-table td { padding: .45rem .3rem; text-align: left; border-bottom: 1px solid var(--rule); }
+.sim-table td { font-family: var(--mono); }
+.sim-table .sim-best { color: var(--green); font-weight: 700; }
+.sim-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin: .85rem 0; }
+.sim-controls label { display: flex; align-items: center; gap: .5rem; font-size: .875rem; }
+.sim-controls label input { width: 4.5rem; }
+.sim-controls .primary { margin-left: auto; }
+.sim-scroll { overflow-x: auto; }
+.sim-results { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.sim-results h3, .sim-results h4 { margin: 0 0 .6rem; }
+.sim-results section { margin-top: 1.4rem; }
+.sim-results summary { width: fit-content; padding-block: .4rem; color: var(--green); font: 700 .8125rem var(--mono); }
+.sim-timeline { display: flex; gap: 1px; overflow-x: auto; padding: .5rem; background: #282c25; color: #d7dbcf; font: .75rem var(--mono); text-align: center; }
+.sim-timeline li { min-width: 2.75rem; }
+.sim-timeline strong { display: block; padding: .4rem .25rem; color: #222821; }
+.sim-timeline span { display: block; padding: .25rem .25rem 0; white-space: nowrap; }
