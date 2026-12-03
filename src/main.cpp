@@ -1,4 +1,6 @@
 #include <cstdio>
+#include <iostream>
+#include <string>
 #include <vector>
 #include "simulator.h"
 #include "scheduler.h"
@@ -36,7 +38,79 @@ static void runAndReport(const vector<Process>& workload, Scheduler& sched){
            totalTurnaround / n, totalResponse / n, totalWait / n);
 }
 
-int main(){
+// Writes one scheduler's results as a JSON object.
+static void writeJson(std::ostream& out, const vector<Process>& workload, Scheduler& sched){
+    Simulator s(workload, sched);
+    s.run();
+
+    out << "{\"name\": \"" << sched.name() << "\", \"timeline\": [";
+    bool first = true;
+    for(int pid : s.getTimeline()){
+        if(!first) out << ", ";
+        out << pid;
+        first = false;
+    }
+
+    out << "], \"processes\": [";
+    first = true;
+    for(Process p : s.getProcesses()){
+        int turnaround = p.getEnd() - p.getArrival();
+        if(!first) out << ", ";
+        out << "{\"pid\": " << p.getPid()
+            << ", \"arrival\": " << p.getArrival()
+            << ", \"burst\": " << p.getBurst()
+            << ", \"priority\": " << p.getPriority()
+            << ", \"start\": " << p.getStart()
+            << ", \"end\": " << p.getEnd()
+            << ", \"turnaround\": " << turnaround
+            << ", \"response\": " << p.getStart() - p.getArrival()
+            << ", \"wait\": " << turnaround - p.getBurst() << "}";
+        first = false;
+    }
+    out << "]}";
+}
+
+// Reads a workload from stdin and prints every scheduler's results as a JSON array.
+// Input: quantum, process count, then "arrival burst priority" for each process.
+// Returns 1 on invalid input (a burst of 0 or a negative arrival would never finish).
+static int runJson(){
+    int quantum, n;
+    if(!(std::cin >> quantum >> n)) return 1;
+    if(quantum < 1 || quantum > 100 || n < 1 || n > 20) return 1;
+
+    vector<Process> processes;
+    for(int pid = 1; pid <= n; pid++){
+        int arrival, burst, priority;
+        if(!(std::cin >> arrival >> burst >> priority)) return 1;
+        if(arrival < 0 || arrival > 1000 || burst < 1 || burst > 100) return 1;
+        processes.push_back(Process(pid, arrival, burst, priority));
+    }
+
+    FIFO fifo;
+    SJF sjf;
+    SRTCF srtcf;
+    RR rr(quantum);
+    PriorityScheduler priority;
+
+    Scheduler* schedulers[] = {&fifo, &sjf, &srtcf, &rr, &priority};
+    bool first = true;
+    std::cout << "[";
+    for(Scheduler* sched : schedulers){
+        if(!first) std::cout << ",\n";
+        writeJson(std::cout, processes, *sched);
+        first = false;
+    }
+    std::cout << "]\n";
+    return 0;
+}
+
+int main(int argc, char* argv[]){
+    // "./sim --json" simulates a workload from stdin (used by the frontend);
+    // plain "./sim" runs the demo workload below.
+    if(argc > 1 && std::string(argv[1]) == "--json"){
+        return runJson();
+    }
+
     // Workload: each Process(pid, arrival, burst, priority) is one simulated process.
     //   pid      - process ID, used to label it in the timeline and stats table
     //   arrival  - tick at which the process enters the ready queue
