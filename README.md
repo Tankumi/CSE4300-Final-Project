@@ -38,7 +38,7 @@ The puzzles use the first four schedulers below. Their rules are written in Java
 | Scheduler | What runs next | Can interrupt a running process? |
 |---|---|---|
 | FIFO | The process that arrived first | No |
-| SJF (called SJCF in the puzzles) | The process with the shortest total CPU time | No |
+| SJF | The process with the shortest total CPU time | No |
 | SRTCF | The process with the least time left | Yes |
 | Round Robin | The next process in line, for up to one time slice | Yes |
 | Priority (custom simulations only) | The process with the highest priority number | No |

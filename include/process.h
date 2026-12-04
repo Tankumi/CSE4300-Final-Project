@@ -12,40 +12,40 @@ public:
         remaining_ = burst;
     }
 
-    int getPid(){
+    int getPid() const{
         return pid_;
     }
-    int getArrival(){
+    int getArrival() const{
         return arrival_;
     }
-    int getBurst(){
+    int getBurst() const{
         return burst_;
     }
-    int getPriority(){
+    int getPriority() const{
         return priority_;
     }
     void setPriority(int priority){
         priority_ = priority;
     }
-    int getRemaining(){
+    int getRemaining() const{
         return remaining_;
     }
     void setRemaining(int remaining){
         remaining_ = remaining;
     }
-    State getState(){
+    State getState() const{
         return state_;
     }
     void setState(State state){
         state_ = state;
     }
-    int getStart(){
+    int getStart() const{
         return startTime_;
     }
     void setStart(int start){
         startTime_ = start;
     }
-    int getEnd(){
+    int getEnd() const{
         return endTime_;
     }
     void setEnd(int end){

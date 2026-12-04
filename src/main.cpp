@@ -22,7 +22,7 @@ static void runAndReport(const vector<Process>& workload, Scheduler& sched){
 
     double totalTurnaround = 0, totalResponse = 0, totalWait = 0;
     printf("PID  Arrival  Burst  Priority  Start  End  Turnaround  Response  Wait\n");
-    for(Process p : s.getProcesses()){
+    for(const Process& p : s.getProcesses()){
         int turnaround = p.getEnd() - p.getArrival();
         int response = p.getStart() - p.getArrival();
         int wait = turnaround - p.getBurst();
@@ -53,7 +53,7 @@ static void writeJson(std::ostream& out, const vector<Process>& workload, Schedu
 
     out << "], \"processes\": [";
     first = true;
-    for(Process p : s.getProcesses()){
+    for(const Process& p : s.getProcesses()){
         int turnaround = p.getEnd() - p.getArrival();
         if(!first) out << ", ";
         out << "{\"pid\": " << p.getPid()
@@ -72,7 +72,8 @@ static void writeJson(std::ostream& out, const vector<Process>& workload, Schedu
 
 // Reads a workload from stdin and prints every scheduler's results as a JSON array.
 // Input: quantum, process count, then "arrival burst priority" for each process.
-// Returns 1 on invalid input (a burst of 0 or a negative arrival would never finish).
+// Returns 1 on invalid input: values outside the limits the frontend enforces
+// (a burst of 0 or a negative arrival would also never finish).
 static int runJson(){
     int quantum, n;
     if(!(std::cin >> quantum >> n)) return 1;
@@ -83,6 +84,7 @@ static int runJson(){
         int arrival, burst, priority;
         if(!(std::cin >> arrival >> burst >> priority)) return 1;
         if(arrival < 0 || arrival > 1000 || burst < 1 || burst > 100) return 1;
+        if(priority < 0 || priority > 100) return 1;
         processes.push_back(Process(pid, arrival, burst, priority));
     }
 

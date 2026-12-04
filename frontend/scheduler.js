@@ -4,8 +4,8 @@ export const rules = {
     description: "Pick the ready task that arrived first. It runs to completion.",
     tradeoff: "Good for preserving arrival order. Long jobs can hold up short ones.",
   },
-  SJCF: {
-    name: "Shortest job to completion first",
+  SJF: {
+    name: "Shortest job first",
     description: "Pick the ready task with the shortest burst. Let it finish, even if a shorter task arrives.",
     tradeoff: "Gets short tasks out of the queue without interrupting running work.",
   },
@@ -70,7 +70,7 @@ export class SchedulingRound {
 
   get expected() {
     const ready = this.ready;
-    if (this.level.method === "SJCF") {
+    if (this.level.method === "SJF") {
       ready.sort((a, b) => a.burst - b.burst || arrivalOrder(a, b));
     }
     if (this.level.method === "SRTCF") {
