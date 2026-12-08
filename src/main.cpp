@@ -70,10 +70,7 @@ static void writeJson(std::ostream& out, const vector<Process>& workload, Schedu
     out << "]}";
 }
 
-// Reads a workload from stdin and prints every scheduler's results as a JSON array.
-// Input: quantum, process count, then "arrival burst priority" for each process.
-// Returns 1 on invalid input: values outside the limits the frontend enforces
-// (a burst of 0 or a negative arrival would also never finish).
+// Reads a workload from stdin and prints every scheduler's results as a JSON array. Returns 1 on invalid input.
 static int runJson(){
     int quantum, n;
     if(!(std::cin >> quantum >> n)) return 1;
@@ -114,12 +111,12 @@ int main(int argc, char* argv[]){
     }
 
     // Workload: each Process(pid, arrival, burst, priority) is one simulated process.
-    //   pid      - process ID, used to label it in the timeline and stats table
-    //   arrival  - tick at which the process enters the ready queue
-    //   burst    - total CPU ticks it needs to finish (its workload);
-    //              remaining time starts at this value and drops by 1 each tick it runs
-    //   priority - only used by PriorityScheduler; higher number = higher priority
-    //              (optional, defaults to 0)
+    // pid - process ID, used to label it in the timeline and stats table
+    // arrival - tick at which the process enters the ready queue
+    // burst - total CPU ticks it needs to finish (its workload);
+    //      remaining time starts at this value and drops by 1 each tick it runs
+    // priority - only used by PriorityScheduler; higher number = higher priority
+    //      (optional, defaults to 0)
     // Every scheduler below runs its own copy of this same workload,
     // so the results can be compared directly.
     vector<Process> processes = {

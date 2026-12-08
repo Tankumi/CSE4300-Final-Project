@@ -8,10 +8,10 @@ const columns = ["arrival", "burst", "priority", "start", "end", "turnaround", "
 const average = (processes, key) =>
   processes.reduce((sum, process) => sum + process[key], 0) / processes.length;
 
-// Spreads the hues out so neighboring process numbers look different.
+// Spreads the hues out so neighboring process numbers look different
 const color = (pid) => (pid === -1 ? "#c3c8bc" : `hsl(${(pid * 137.5) % 360} 55% 75%)`);
 
-// Joins neighboring ticks that ran the same process: [1, 1, 2] becomes P1 0–2, P2 2–3.
+// Joins neighboring ticks that ran the same process: [1, 1, 2] becomes P1 0–2, P2 2–3
 function toSegments(timeline) {
   const segments = [];
   timeline.forEach((pid, tick) => {

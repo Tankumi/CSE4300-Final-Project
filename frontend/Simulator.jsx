@@ -24,7 +24,7 @@ export default function Simulator() {
   const [running, setRunning] = useState(false);
   const nextId = useRef(starting.length + 1);
 
-  // Old results no longer match once the inputs change, so hide them.
+  // Old results no longer match once the inputs change, so hide them
   function clearOutput() {
     setResults(null);
     setError("");
@@ -45,7 +45,7 @@ export default function Simulator() {
     clearOutput();
   }
 
-  // The browser checks the number limits before this runs.
+  // The browser checks the number limits before this runs
   async function simulate(event) {
     event.preventDefault();
     clearOutput();
